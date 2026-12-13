@@ -1,0 +1,22 @@
+name: Privacy Automated Preflight
+description: >-
+  A note on every proposed change that touches personal data. Reads only the names the change adds and sends only
+  those names to Privacy Automated: never a value, a secret, a file or a line of code.
+author: Arvaken, Inc.
+inputs:
+  key:
+    description: The workspace's Preflight key (keep it in GitHub's secrets as PRIVACY_AUTOMATED_KEY).
+    required: true
+  url:
+    description: Where to send the names. Leave empty for Privacy Automated itself.
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PRIVACY_AUTOMATED_KEY: ${{ inputs.key }}
+        PRIVACY_AUTOMATED_URL: ${{ inputs.url }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: python3 "${{ github.action_path }}/preflight.py"
