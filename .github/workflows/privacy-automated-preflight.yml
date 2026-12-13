@@ -16,6 +16,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/preflight  # test repository only; customers pin arvaken/privacy-automated-preflight
+      - uses: arvaken/privacy-automated-preflight@ee481b77905d4796de2be07961620d3edcd7c885  # 0.1.0
         with:
           key: ${{ secrets.PRIVACY_AUTOMATED_KEY }}
