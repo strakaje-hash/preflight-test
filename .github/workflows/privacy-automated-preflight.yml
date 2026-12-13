@@ -1,0 +1,21 @@
+# Privacy Automated Preflight: the one file to add as .github/workflows/privacy-automated-preflight.yml
+# It reads the names a proposed change adds and sends only those names to Privacy Automated.
+name: Privacy Automated Preflight
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read        # read the proposed change
+  pull-requests: write  # write one note on it
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/preflight  # test repository only; customers pin arvaken/privacy-automated-preflight
+        with:
+          key: ${{ secrets.PRIVACY_AUTOMATED_KEY }}
