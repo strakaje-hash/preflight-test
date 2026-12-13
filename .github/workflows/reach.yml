@@ -1,0 +1,15 @@
+# Test repository only: can a GitHub runner reach the Preflight endpoint (no key, so 401 is the right answer)?
+name: Reach Privacy Automated
+on: workflow_dispatch
+permissions: {}
+jobs:
+  reach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: |
+          curl -sS -o body.txt -w '%{http_code}\n' -X POST -H 'Content-Type: application/json' \
+            -H 'User-Agent: privacy-automated-preflight/1' \
+            --data '{"v":1,"repository":"arvaken/preflight-test","change":1,"commit":"0000000000000000000000000000000000000000","names":{}}' \
+            https://app.privacyautomated.ai/api/preflight/v1/changes
+          head -c 300 body.txt; echo
